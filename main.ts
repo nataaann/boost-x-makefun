@@ -3,7 +3,10 @@
 // Reads POSTS.json at repo root and writes a summary to /output/entry.txt
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
-const posts = JSON.parse(readFileSync("POSTS.json", "utf-8")) as string[];
+const data = JSON.parse(readFileSync("POSTS.json", "utf-8")) as
+  | string[]
+  | { posts: string[] };
+const posts: string[] = Array.isArray(data) ? data : data.posts;
 const lines = [
   `Boost make.fun on X - ${posts.length} quote post(s)`,
   ...posts.map((p, i) => `${i + 1}. ${p}`),
